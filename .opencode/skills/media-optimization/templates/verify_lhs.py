@@ -9,7 +9,6 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, '/app/media_compiler')
 import core
 from doe import lhs_maximin
 
@@ -18,9 +17,9 @@ from doe import lhs_maximin
 # Configuration — edit these paths for each project
 # ---------------------------------------------------------------------------
 
-STOCKS_FILE  = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/stock_concentrations.csv'
-BOUNDS_FILE  = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/feasible_bounds.csv'
-CONFIG_FILE  = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/experiment_config.csv'
+STOCKS_FILE  = 'stock_concentrations.csv'
+BOUNDS_FILE  = 'feasible_bounds.csv'
+CONFIG_FILE  = 'experiment_config.csv'
 N_SAMPLES    = 1000
 SEED         = 42
 

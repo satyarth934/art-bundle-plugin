@@ -15,10 +15,10 @@ import pandas as pd
 # Configuration — edit these paths for each project
 # ---------------------------------------------------------------------------
 
-INSTRUCTIONS_FILE = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/lh_outputs/lh_instructions_quarter.csv'
-LABWARE_MAP_FILE  = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/lh_outputs/plate_labware_mapping.csv'
-OUTPUT_FILE       = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/lh_outputs/hitpick_final.xlsx'
-LABWARE_REF_FILE  = None   # optional: '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/compatible_labware.csv'
+INSTRUCTIONS_FILE = 'lh_outputs/lh_instructions_quarter.csv'
+LABWARE_MAP_FILE  = 'lh_outputs/plate_labware_mapping.csv'
+OUTPUT_FILE       = 'lh_outputs/hitpick_final.xlsx'
+LABWARE_REF_FILE  = None   # optional: 'compatible_labware.csv'
 
 # Default labware list — extend for your robot deck
 DEFAULT_LABWARE = [

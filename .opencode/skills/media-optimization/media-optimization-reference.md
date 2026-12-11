@@ -70,7 +70,6 @@ All volume calculations MUST go through the `media_compiler` library. Never perf
 
 ```python
 import sys
-sys.path.append('/app/media_compiler')  # Docker path; adjust for local dev
 import core
 from doe import lhs_maximin
 ```
