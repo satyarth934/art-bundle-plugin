@@ -596,13 +596,9 @@ show_success_message() {
     echo ""
     echo "Next Steps:"
     echo ""
-    echo "1. ⚠️  REQUIRED: Set MCP Authentication"
-    echo "   You must set the ARTMCP_AUTH_API_KEY environment variable:"
-    echo ""
-    echo "   export ARTMCP_AUTH_API_KEY=\"your-api-key-from-admin\""
-    echo ""
-    echo "   This key is required to communicate with the ART-MCP Cloud Run service."
-    echo "   Contact your system administrator if you don't have it."
+    echo "1. Sign in to the configured ART MCP server:"
+    echo "   opencode mcp auth art-mcp"
+    echo "   If upgrading, remove the old ART MCP Authorization header from your config first."
     echo ""
     
     if [ "$ARTMCP_DEPLOYMENT_MODE" = "gcp_remote" ]; then
@@ -627,7 +623,6 @@ show_success_message() {
     
     echo "   Run OpenCode and select the media-optimization skill"
     echo "   You'll be prompted to provide:"
-    echo "     • Your email (user@lab.edu)"
     echo "     • Project slug (experiment_name_v1)"
     echo ""
     echo "4. Documentation:"
