@@ -27,11 +27,11 @@ This plugin provides everything you need to design and execute media optimizatio
 
 Run the installer from your project repository. It installs only into the project's local `.opencode/` directory; global installation to `~/.opencode/` is not supported.
 
-Set your ART-MCP authentication key, then run the installer:
+Run the installer, then sign in to ART MCP:
 
 ```bash
-export ARTMCP_AUTH_API_KEY="your-api-key"
 curl -fsSL https://raw.githubusercontent.com/satyarth934/art-bundle-plugin/main/install.sh | bash
+opencode mcp auth art-mcp
 ```
 
 The installer dynamically resolves the latest stable release (skipping pre-release candidates) and downloads the release archive directly.
@@ -82,7 +82,6 @@ OpenCode: I'll use the media-optimization skill to guide you through...
 ```
 
 The skill will prompt you for:
-- Your email address (for user isolation)
 - Project name/slug (to organize your work)
 - Experimental parameters and constraints
 
@@ -135,22 +134,13 @@ MCP server configuration is automatically added to your **local project** `openc
     "art-mcp": {
       "type": "remote",
       "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
-      "headers": {
-        "Authorization": "Bearer {env:ARTMCP_AUTH_API_KEY}"
-      },
       "enabled": true
     }
   }
 }
 ```
 
-**IMPORTANT**: You must set the `ARTMCP_AUTH_API_KEY` environment variable:
-
-```bash
-export ARTMCP_AUTH_API_KEY="your-api-key"
-```
-
-Without this, the MCP server will reject your requests. Contact your system administrator for the API key.
+OpenCode manages OAuth. If upgrading an existing ART MCP entry, remove its old `Authorization` header, then run `opencode mcp auth art-mcp`.
 
 If you need to manually configure, see `opencode-mcp-config.jsonc`.
 
@@ -162,27 +152,15 @@ This plugin supports multiple scientists working simultaneously:
 
 ### How It Works
 
-1. **You provide your email** when starting the skill
-   - Example: `alice@example.com`
-
-2. **You create a project slug** (experiment identifier)
-   - Example: `flaviolin_opt_cycle1`
-
-3. **All your work is stored in**:
-   ```
-   /shared/user_impl_alpha/alice@example.com/flaviolin_opt_cycle1/
-   ```
-
-4. **Other scientists' data is isolated**:
-   ```
-   /shared/user_impl_alpha/bob@example.com/flaviolin_opt_cycle1/
-   ```
-   Even with the same project name, Bob cannot see Alice's files.
+1. Sign in through OpenCode; ART MCP determines the owner from that connection.
+2. Choose a project slug such as `flaviolin_opt_cycle1`.
+3. Use paths relative to that project, such as `data/input.csv` or `analyze.py`. Directory prefixes are optional.
+4. The file tools scope uploads, lists and downloads to the signed-in user's projects, even when users choose the same project name.
 
 ### Key Benefits
 
 - ✅ Multiple users can work on the same project names without interference
-- ✅ Complete data privacy between scientists
+- ✅ Authenticated ownership for file tool requests
 - ✅ Team collaboration while maintaining isolation
 - ✅ Easy to manage multiple experiments per scientist
 
@@ -268,7 +246,7 @@ In the media-optimization skill:
 - **Solution**: Ensure art-core service is running and accessible
 
 **Problem**: Scripts fail with permission errors
-- **Solution**: Verify your user isolation path is correct (/shared/user_impl_alpha/{email}/{slug}/)
+- **Solution**: Check the project slug and the project-relative file path returned by the MCP tools.
 
 **Problem**: "File not found" when loading data
 - **Solution**: Ensure files are in your project directory, not in other users' directories
