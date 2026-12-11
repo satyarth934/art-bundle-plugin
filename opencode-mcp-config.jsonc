@@ -11,7 +11,9 @@
       "type": "remote",
       
       // URL: GCP Cloud Run hosted ART-MCP service
-      "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
+      // "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
+      // "url": "https://art-mcp-staging-1005318772721.us-west1.run.app/mcp",
+      "url": "https://art-mcp-staging-qjtb7blwfa-uw.a.run.app/mcp",
       
       // OpenCode manages sign-in: opencode mcp auth art-mcp
       
