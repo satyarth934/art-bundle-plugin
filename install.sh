@@ -73,7 +73,6 @@ REPO_OWNER="satyarth934"
 REPO_NAME="art-bundle-plugin"
 REPO="${REPO_OWNER}/${REPO_NAME}"
 REPO_URL="https://github.com/${REPO}"
-ART_MCP_URL="https://art-mcp-1005318772721.us-west1.run.app/mcp"
 
 # ============================================================================
 # Argument Parsing & Environment Detection
@@ -584,7 +583,6 @@ show_success_message() {
     
     echo ""
     echo "MCP Server Configuration:"
-    echo "  URL: $ART_MCP_URL"
     echo "  Config File: $CONFIG_FILE"
     
     if [ "$ARTMCP_DEPLOYMENT_MODE" = "gcp_remote" ]; then
