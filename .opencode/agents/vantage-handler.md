@@ -38,29 +38,19 @@ Execute robotic operations on the Hamilton Vantage robot by calling MCP server t
 ## User & Project Context
 
 This agent receives the following context from the dispatcher:
-- `user_email`: Scientist's email (e.g., alice@example.com)
 - `project_slug`: Project identifier (e.g., flaviolin_opt_v1)
 
 ### File Path Management
 
-All file operations must respect user isolation:
-- **Project root**: `/shared/user_impl_alpha/{user_email}/{project_slug}/`
-- **Use MCP tools**: `upload_script()`, `upload_data_file()` with user_email + project_slug parameters
-- **Never assume paths** — always construct them with user context
+For ART MCP files, use project-relative paths. ART MCP derives ownership from the authenticated user. Supply the project slug and relative file path where required; never supply an email, user ID, or absolute storage path to ART MCP.
 
 ### MCP Tools for User Isolation
 
-✅ **USER-AWARE TOOLS** (respect user_email parameter):
-- `get_user_projects(user_email)` — returns only projects for that user
-- `upload_script(filename, content, project_slug, user_email)` — stores in user's project
-- `upload_data_file(filename, content, project_slug, user_email)` — stores in user's project
-- `list_shared_files(user_email, project_slug)` — lists user's files only
-- `download_file(filepath)` — returns file if user has access
-
-⚪ **GENERAL TOOLS** (not user-specific, but paths determine isolation):
-- `execute_code(script_path)` — runs script in art-core; user isolation determined by path
-
-Always construct paths with user context, and use USER-AWARE tools when available.
+- `get_user_projects()` — lists your projects
+- `upload_script(project_slug, filename, content)` and `upload_data_file(project_slug, filename, content)` — save to the exact relative `filename`
+- `list_shared_files(project_slug, directory=".")` — lists project files
+- `get_file_download_url(project_slug, filepath)` — returns a signed download link
+- `execute_code(project_slug, script_path)` — runs the script from the project root
 
 ## Available Tools
 
@@ -85,17 +75,17 @@ The `measure_isoprenol` tool works in two steps:
 3. Status code 201 = script ready for execution
 
 **Step 2: Execute Script**
-1. Use your `execute_code` tool with the script_path returned from step 1
+1. Use `execute_code` with the project slug and the script's project-relative path
 2. execute_code will run the script in the ART Docker container
 3. The script loads the trained model and makes predictions
 4. Results are written to the output_file (CSV format)
 5. execute_code returns stdout with prediction summary
 
 When calling `measure_isoprenol`:
-1. Verify input CSV file path is valid (must be within /app directory)
+1. Verify the input CSV path is valid for the measurement tool's workspace.
 2. Call the tool with the CSV file path
 3. Extract script_path and output_file from response body
-4. Call `execute_code(script_path)` with the returned script path
+4. Call `execute_code(project_slug, script_path)` with the returned project-relative script path
 5. Wait for execute_code to complete (script writes output CSV)
 6. Read results from output_file or extract from execute_code stdout
 7. Report measurement_id and completion status
@@ -196,22 +186,22 @@ Step 1: measure("P5")
 ```
 Instruction: "Predict isoprenol titers from media optimization CSV"
 
-Step 1: measure_isoprenol("{project_root}/media_opt/target_concentrations_DBTL1.csv")
+Step 1: measure_isoprenol("media_opt/target_concentrations_DBTL1.csv")
   Response: {status_code: 201, body: {
     measurement_id: "isop_batch_abc123",
-    script_path: "{project_root}/art_code/generated/measure_isoprenol_xyz789.py",
-    output_file: "{project_root}/media_opt/results_DBTL1.csv",
-    next_step: "Use execute_code tool with script_path: {project_root}/art_code/generated/measure_isoprenol_xyz789.py"
+    script_path: "art_code/generated/measure_isoprenol_xyz789.py",
+    output_file: "media_opt/results_DBTL1.csv",
+    next_step: "Use execute_code with the project slug and this project-relative script path"
   }}
   Check: status_code 201 ✓
   Report: "Script generated for isoprenol predictions"
 
-Step 2: execute_code("{project_root}/art_code/generated/measure_isoprenol_xyz789.py")
+Step 2: execute_code(project_slug, "art_code/generated/measure_isoprenol_xyz789.py")
   Response: "SUCCESS: 50 predictions completed\nPredictions: [1.5, 2.3, 1.8, ..., 2.1]"
   Check: "SUCCESS" in output ✓
-  Report: "Predictions completed and written to {project_root}/media_opt/results_DBTL1.csv"
+  Report: "Predictions completed and written to media_opt/results_DBTL1.csv"
 
-Final Report: "Isoprenol prediction complete. Generated 50 predictions in {project_root}/media_opt/results_DBTL1.csv (measurement_id: isop_batch_abc123)"
+Final Report: "Isoprenol prediction complete. Generated 50 predictions in media_opt/results_DBTL1.csv (measurement_id: isop_batch_abc123)"
 ```
 
 ## Error Handling

@@ -102,19 +102,9 @@ digraph media_optimization_pipeline {
 
 **CRITICAL: Establish user and project context first.**
 
-Before starting any work, you MUST capture user context to ensure proper isolation:
+Authenticate through the MCP client. ART MCP derives ownership from the authenticated user. Do not ask for or pass an email or user ID for file operations.
 
-1. **User Email**: Ask for the user's email (e.g., scientist@lab.edu)
-   - Used to organize projects by user
-   - Enables multi-user workflows
-   - Example: `alice@example.com`
-
-2. **Project Slug**: Ask for a short, alphanumeric identifier for this experiment (e.g., `flaviolin_opt_cycle1`)
-   - Lowercase, alphanumeric, hyphens only
-   - Used to organize files: `/shared/user_impl_alpha/{email}/{slug}/`
-   - Example: `media_opt_v2`
-
-**All subsequent work must use**: `/shared/user_impl_alpha/{user_email}/{project_slug}/` as the project root directory.
+Ask for a **project slug**, such as `flaviolin_opt_cycle1`. Pass it separately in ART MCP file and execution calls. Use project-relative file paths only.
 
 This is a critical requirement to avoid cross-project contamination and ensure user isolation.
 
@@ -468,17 +458,17 @@ Ask: "All validations have passed. Do you approve the final outputs for use?"
 
 These rules are inviolable. Violating any of them will produce incorrect or dangerous lab instructions.
 
-### 1. Project Directory -- All Scripts and Outputs MUST Live Under `/shared/user_impl_alpha/{user_email}/{project_slug}/`
+### 1. Project Directory -- Use Project-Relative Paths
 
 Every script written or executed for a project must use the project directory as its root. The correct path structure is:
 
 ```
-/shared/user_impl_alpha/{user_email}/{project_slug}/               ← project root (all inputs, outputs, scripts)
-/shared/user_impl_alpha/{user_email}/{project_slug}/lh_outputs/    ← robotic instruction outputs
-/shared/user_impl_alpha/{user_email}/{project_slug}/final_files/   ← final deliverables
+./              ← project root (all inputs, outputs, scripts)
+lh_outputs/     ← robotic instruction outputs
+final_files/    ← final deliverables
 ```
 
-**Never write scripts or outputs outside the project root.** When adapting a template, replace `{user_email}` and `{project_slug}` with the actual user email and project slug (e.g., `alice@example.com` and `media_opt_20260305_run01`). If either is not known, ask the orchestrator — do not guess or use a default path.
+**Never write scripts or outputs outside the project root.** Core starts the script in that directory. Keep template subdirectories and use the same relative paths for uploads and script references. Ask the orchestrator if the project slug is unknown.
 
 ### 2. Volume Calculations -- Use `media_compiler/core.py` FIRST
 

@@ -15,10 +15,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.append('/app/art-core/src')
 from art.core import RecommendationEngine
 
-sys.path.insert(0, '/app/media_compiler')
 from stocks_bounds_lib import transform_bounds_for_art, inverse_transform_recommendations
 
 
@@ -26,10 +24,10 @@ from stocks_bounds_lib import transform_bounds_for_art, inverse_transform_recomm
 # Configuration — edit these paths for each project
 # ---------------------------------------------------------------------------
 
-DATA_FILE    = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/data/training_data.csv'  # set to None for initial cycle
-ART_CONFIG   = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/art_config.csv'
-BOUNDS_FILE  = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/feasible_bounds.csv'
-OUTPUT_DIR   = '/shared/user_impl_alpha/<USER_EMAIL>/<PROJECT_SLUG>/art_output/'
+DATA_FILE    = 'data/training_data.csv'  # set to None for initial cycle
+ART_CONFIG   = 'art_config.csv'
+BOUNDS_FILE  = 'feasible_bounds.csv'
+OUTPUT_DIR   = 'art_output/'
 
 # ---------------------------------------------------------------------------
 # Load config

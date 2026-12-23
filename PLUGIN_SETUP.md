@@ -32,7 +32,7 @@ All configuration and files are local to your project. This ensures:
 
 ✅ **MCP Integration**:
 - Connected to art-mcp Cloud Run service
-- User isolation configured (email + project slug pattern)
+- Project ownership derived from the authenticated connection
 - Tools ready for execution
 
 ---
@@ -43,13 +43,13 @@ All configuration and files are local to your project. This ensures:
 
 **⚠️ IMPORTANT**: The ART-MCP Cloud Run service REQUIRES authentication.
 
-You MUST set the environment variable:
+Sign in from your project directory:
 
 ```bash
-export ARTMCP_AUTH_API_KEY="your-api-key"
+opencode mcp auth art-mcp
 ```
 
-Get this key from your system administrator. Without it, MCP connections will fail.
+Use a Google account allowed by the ART administrator. OpenCode manages the connection and credentials.
 
 **How MCP is configured** (automatically done by `install.sh`):
 
@@ -61,16 +61,13 @@ Your local OpenCode configuration (`.opencode/opencode.jsonc`) will contain:
     "art-mcp": {
       "type": "remote",
       "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
-      "headers": {
-        "Authorization": "Bearer {env:ARTMCP_AUTH_API_KEY}"
-      },
       "enabled": true
     }
   }
 }
 ```
 
-The `{env:ARTMCP_AUTH_API_KEY}` placeholder is automatically replaced with the value of your environment variable at runtime.
+If upgrading, remove the old ART MCP `Authorization` header from your existing configuration before signing in.
 
 ### 2. Configure Debug Logging (Optional)
 
@@ -83,9 +80,6 @@ For troubleshooting agent behavior:
     "art-mcp": {
       "type": "remote",
       "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
-      "headers": {
-        "Authorization": "Bearer {env:ARTMCP_AUTH_API_KEY}"
-      },
       "enabled": true,
       "debug": true
     }
@@ -131,12 +125,7 @@ cat .opencode/opencode.json | grep -A 10 "art-mcp"
 ### Test 3: Manual MCP Connectivity Test
 
 ```bash
-# Test the MCP server endpoint
-curl -X POST https://art-mcp-1005318772721.us-west1.run.app/mcp \
-  -H "Authorization: Bearer your-api-key" \
-  -d '{"method": "list_tools", "jsonrpc": "2.0"}'
-
-# Should return: list of available tools (not an error)
+opencode mcp list
 ```
 
 ---
@@ -145,15 +134,10 @@ curl -X POST https://art-mcp-1005318772721.us-west1.run.app/mcp \
 
 ### Understanding the Pattern
 
-All work is organized by user email + project slug:
+ART MCP selects the owner from the OAuth connection. Pass the project slug separately and use paths relative to that project. The directories shown here are optional:
 
 ```
-/shared/user_impl_alpha/{your_email}/{project_slug}/
-```
-
-**Example**:
-```
-/shared/user_impl_alpha/scientist@lab.edu/flaviolin_opt_v1/
+flaviolin_opt_v1/
 ├── scripts/
 ├── data/
 ├── outputs/
@@ -164,24 +148,14 @@ All work is organized by user email + project slug:
 
 When you start the media-optimization skill, you'll be prompted:
 
-1. **Your email**: `scientist@lab.edu`
-   - Used to organize your projects
-   - Enables multi-user isolation
-
-2. **Project slug**: `flaviolin_opt_v1`
+1. **Project slug**: `flaviolin_opt_v1`
    - Short, memorable identifier
    - Alphanumeric + hyphens (no spaces)
    - Example: `media_opt_cycle2`, `strain_design_v3`
 
 ### Multi-User Example
 
-Two scientists working on "flaviolin_opt":
-```
-alice@example.com/flaviolin_opt/      ← Alice's isolated space
-bob@example.com/flaviolin_opt/        ← Bob's isolated space (can't see Alice's)
-```
-
-Same project name, but complete data isolation!
+Two scientists can both choose `flaviolin_opt` and upload `data/input.csv`; ART MCP scopes each file tool request to the signed-in account.
 
 ---
 
@@ -285,11 +259,7 @@ Same project name, but complete data isolation!
 1. This is expected if art-core service isn't running
 2. Check with your administrator that art-core is deployed and accessible
 3. Verify MCP server connectivity (see test above)
-4. Check that script path is within your user's project directory:
-   ```bash
-   # Should be in: /shared/user_impl_alpha/{your_email}/{your_slug}/
-   # NOT in: /app/
-   ```
+4. Pass the project slug and a project-relative script path such as `scripts/analyze.py`.
 
 ### "File Not Found" When Loading Data
 
@@ -302,7 +272,7 @@ Same project name, but complete data isolation!
    # (You would use list_shared_files MCP tool for this)
    ```
 
-2. Check you're using the correct user email and project slug
+2. Check you're signed in with the intended account and using the correct project slug
    - Case-sensitive!
    - No spaces, only alphanumerics and hyphens
 
@@ -315,17 +285,8 @@ Same project name, but complete data isolation!
 **Problem**: Error says you don't have permission to access a file
 
 **Solutions**:
-1. You can only access files in your own project:
-   - Path must contain: `/shared/user_impl_alpha/{your_email}/{your_slug}/`
-   
-2. Check the email is correct:
-   - Is it exactly as you provided it to the skill?
-   - Case-sensitive
-   - No typos
-
-3. You cannot access other users' projects
-   - This is by design (security feature)
-   - Share files by uploading to shared location if available
+1. Confirm the project slug and project-relative path with `list_shared_files`.
+2. Confirm OpenCode is connected as the intended allowed account.
 
 ---
 

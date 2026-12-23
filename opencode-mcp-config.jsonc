@@ -10,15 +10,10 @@
       // Type: Cloud-based remote MCP server
       "type": "remote",
       
-      // URL: GCP Cloud Run hosted ART-MCP service
-      "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
+      // Use the verified staging endpoint until the production rollout is verified.
+      "url": "https://art-mcp-staging-qjtb7blwfa-uw.a.run.app/mcp",
       
-      // Authentication: API key from environment variable
-      // Users must set: export ARTMCP_AUTH_API_KEY="your-api-key"
-      // This is REQUIRED - the MCP server will reject requests without it
-      "headers": {
-        "Authorization": "Bearer {env:ARTMCP_AUTH_API_KEY}"
-      },
+      // OpenCode manages sign-in: opencode mcp auth art-mcp
       
       // 1 hour timeout for long-running operations
       "timeout": 3600000,

@@ -10,7 +10,6 @@ Authoritative reference for the `liquid-handler-specialist` agent. Covers every 
 
 ```python
 import sys
-sys.path.insert(0, '/app/media_compiler')
 import core
 from doe import lhs_maximin
 ```

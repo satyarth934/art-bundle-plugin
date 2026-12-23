@@ -252,7 +252,7 @@ log_error()    # Red - critical failures
 
 ### Decision
 
-The plugin requires users to provide email + project slug, enforced via `/shared/user_impl_alpha/{email}/{slug}/` path structure.
+Users supply a project slug and project-relative paths. ART MCP derives ownership from the authenticated user on the MCP connection.
 
 This is documented in agents and SKILL.md, not enforced at install time.
 
@@ -302,7 +302,7 @@ Script prefers `.jsonc` over `.json` to support comments.
 
 - [ ] **Shell-based JSON merge**: Replace Node.js with shell-native JSON manipulation (avoid Node.js dependency)
 - [ ] **Config validation**: Verify MCP configuration is correct before marking installation complete
-- [ ] **Interactive config**: Prompt for API key/authentication if needed
+- [ ] **Interactive config**: Guide users to OpenCode OAuth sign-in if needed
 - [ ] **Config templates**: Multiple template options (e.g., with/without auth, different MCP versions)
 
 ---
@@ -446,7 +446,7 @@ When v2 hybrid approach is implemented:
    - Status: Design needed
 
 3. **Interactive setup**
-   - First-run wizard for user email/project slug
+   - First-run wizard for OAuth sign-in and project slug
    - Save profiles for quick-switch
    - Status: Design needed
 
