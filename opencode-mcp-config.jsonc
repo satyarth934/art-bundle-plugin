@@ -10,8 +10,8 @@
       // Type: Cloud-based remote MCP server
       "type": "remote",
       
-      // Use the verified staging endpoint until the production rollout is verified.
-      "url": "https://art-mcp-staging-qjtb7blwfa-uw.a.run.app/mcp",
+      // Default endpoint for the ART MCP server.
+      "url": "https://art-mcp-1005318772721.us-west1.run.app/mcp",
       
       // OpenCode manages sign-in: opencode mcp auth art-mcp
       
