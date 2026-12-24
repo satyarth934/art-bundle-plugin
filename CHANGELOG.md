@@ -16,5 +16,6 @@ See the [RC4 release notes](docs/releases/v11.6.0-rc.4.md) for installation and 
 - **Breaking:** OpenCode manages Google sign-in for the hosted ART MCP service. Remove the legacy API-key header before signing in.
 - **Breaking:** Project tools now use the signed-in account for ownership and accept project-relative paths. Existing workflows that pass an owner email or absolute remote paths must be updated. Bundled agents, skills, and templates already use the new tool arguments.
 - Project files may live at the root or in nested directories. Existing template directory layouts remain supported.
+- New installations default to the production hosted ART MCP endpoint. Existing staging configurations must be switched explicitly and signed in again.
 
 [11.6.0-rc.4]: docs/releases/v11.6.0-rc.4.md
