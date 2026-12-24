@@ -8,7 +8,7 @@ Structured changelog coverage starts with RC4. Earlier versions are listed in th
 
 ## Unreleased
 
-## [11.6.0-rc.4] — Planned prerelease
+## [11.6.0-rc.4] - 2026-12-24
 
 See the [RC4 release notes](docs/releases/v11.6.0-rc.4.md) for installation and sign-in instructions.
 
